@@ -260,28 +260,24 @@
     background: linear-gradient(135deg, hsl(var(--clr-surface) / 0.98), hsl(var(--clr-bg-end) / 0.98));
     color: hsl(var(--clr-text));
     box-shadow: 0 30px 100px hsl(var(--clr-bg-start) / 0.68), 0 0 40px hsl(var(--clr-accent) / 0.12);
-    opacity: 0;
-    transform: translate(-50%, -47%) scale(0.96);
+    transform: translate(-50%, -50%);
 }
 
 .project-dialog[open] {
-    animation: project-dialog-in 0.38s var(--ease-out-expo) forwards;
+    animation: project-dialog-in 0.16s ease-out;
 }
 
 @keyframes project-dialog-in {
     from {
-        opacity: 0;
-        transform: translate(-50%, -47%) scale(0.96);
+        opacity: 0.65;
     }
     to {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
     }
 }
 
 .project-dialog::backdrop {
-    background: hsl(var(--clr-bg-start) / 0.78);
-    backdrop-filter: blur(8px);
+    background: hsl(var(--clr-bg-start) / 0.86);
 }
 
 .project-dialog-layout {
@@ -441,8 +437,7 @@
 }
 
 .project-image-dialog::backdrop {
-    background: hsl(var(--clr-bg-start) / 0.88);
-    backdrop-filter: blur(10px);
+    background: hsl(var(--clr-bg-start) / 0.92);
 }
 
 .project-image-dialog[open] {
@@ -794,8 +789,6 @@
 @media (prefers-reduced-motion: reduce) {
     .project-dialog[open] {
         animation: none;
-        opacity: 1;
-        transform: translate(-50%, -50%);
     }
 
     .project-card-wrapper,

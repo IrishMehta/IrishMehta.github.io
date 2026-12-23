@@ -10,12 +10,16 @@
 }
 
 html {
-    /* Anchor navigation uses a short, controlled animation in main.js. */
-    scroll-behavior: auto;
-    /* Improve scroll performance on some browsers */
+    scroll-behavior: smooth;
     scroll-padding-top: var(--navigation-offset, 112px);
     scrollbar-gutter: stable;
     background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 html:has(dialog[open]) {

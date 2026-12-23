@@ -91,17 +91,22 @@ function openProjectDialog(card, dialog) {
     const galleryCaption = document.getElementById('project-dialog-image-caption');
     const galleryThumbnails = document.getElementById('project-dialog-thumbnails');
     const zoomButton = document.getElementById('project-dialog-zoom');
-    const galleryImages = image ? [image, ...card.querySelectorAll('.project-gallery-image')].map(galleryImage => ({
-        src: galleryImage.dataset.fullSrc || galleryImage.src || '',
-        thumbnail: galleryImage.src || galleryImage.dataset.fullSrc || '',
-        alt: galleryImage.alt || title,
-        caption: galleryImage.dataset.caption || title
-    })).filter(galleryImage => galleryImage.src) : [];
+    const galleryImages = image ? [image, ...card.querySelectorAll('.project-gallery-image')].map(galleryImage => {
+        const preview = galleryImage.dataset.previewSrc || galleryImage.currentSrc || galleryImage.src;
+        const full = galleryImage.dataset.fullSrc || preview;
+        return {
+            preview: preview || full,
+            full,
+            alt: galleryImage.alt || title,
+            caption: galleryImage.dataset.caption || title
+        };
+    }).filter(galleryImage => galleryImage.preview) : [];
 
     galleryThumbnails.replaceChildren();
 
     const selectGalleryImage = (galleryImage, activeIndex) => {
-        dialogImage.src = galleryImage.src;
+        dialogImage.src = galleryImage.preview;
+        dialogImage.dataset.fullSrc = galleryImage.full;
         dialogImage.alt = galleryImage.alt;
         galleryCaption.textContent = galleryImage.caption;
         galleryThumbnails.querySelectorAll('button').forEach((button, index) => {
@@ -120,9 +125,10 @@ function openProjectDialog(card, dialog) {
             button.className = 'project-dialog-thumbnail';
             button.setAttribute('aria-label', `View ${galleryImage.caption}`);
             button.setAttribute('aria-pressed', String(index === 0));
-            thumbnail.src = galleryImage.thumbnail;
             thumbnail.alt = '';
             thumbnail.loading = 'lazy';
+            thumbnail.decoding = 'async';
+            thumbnail.src = galleryImage.preview;
             button.appendChild(thumbnail);
             button.addEventListener('click', () => selectGalleryImage(galleryImage, index));
             galleryThumbnails.appendChild(button);
@@ -137,6 +143,7 @@ function openProjectDialog(card, dialog) {
         dialogMedia.classList.remove('project-dialog-media--placeholder');
     } else {
         dialogImage.removeAttribute('src');
+        delete dialogImage.dataset.fullSrc;
         dialogImage.alt = '';
         dialogImage.hidden = true;
         zoomButton.hidden = true;
@@ -174,6 +181,7 @@ function initProjectImageZoom() {
 
     const zoomSteps = [1, 1.5, 2, 3, 4];
     let zoomIndex = 0;
+    let imageRequest = 0;
 
     const applyZoom = (nextIndex) => {
         zoomIndex = Math.max(0, Math.min(nextIndex, zoomSteps.length - 1));
@@ -192,10 +200,22 @@ function initProjectImageZoom() {
     };
 
     openButton.addEventListener('click', () => {
-        zoomedImage.src = sourceImage.currentSrc || sourceImage.src;
+        const request = ++imageRequest;
+        const preview = sourceImage.src;
+        const full = new URL(sourceImage.dataset.fullSrc || preview, document.baseURI).href;
+        zoomedImage.src = preview;
         zoomedImage.alt = sourceImage.alt;
         applyZoom(0);
         zoomDialog.showModal();
+
+        if (full === preview) return;
+        const fullImage = new Image();
+        fullImage.src = full;
+        fullImage.decode().then(() => {
+            if (zoomDialog.open && request === imageRequest) zoomedImage.src = full;
+        }).catch(() => {
+            // Keep the preview available if the full-size image fails to load.
+        });
     });
 
     closeButton?.addEventListener('click', () => zoomDialog.close());

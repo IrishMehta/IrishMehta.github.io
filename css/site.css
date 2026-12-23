@@ -14,12 +14,16 @@
 }
 
 html {
-    /* Anchor navigation uses a short, controlled animation in main.js. */
-    scroll-behavior: auto;
-    /* Improve scroll performance on some browsers */
+    scroll-behavior: smooth;
     scroll-padding-top: var(--navigation-offset, 112px);
     scrollbar-gutter: stable;
     background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 html:has(dialog[open]) {
@@ -85,7 +89,6 @@ body {
 
 /* css/theme.css */
 :root {
-    --gradient-progress: 0;
     /* Color Palette */
     --clr-bg-start: 0 0% 100%;
     --clr-bg-end: 0 0% 100%;
@@ -780,8 +783,7 @@ section#home {
     }
 
     .project-description,
-    .timeline-company,
-    .timeline-skills {
+    .timeline-company {
         overflow-wrap: anywhere;
     }
 
@@ -940,9 +942,7 @@ section#home {
   .project-placeholder,
   .update-placeholder,
   .contact-links,
-  .about-content,
-  .timeline-accomplish-toggle,
-  .timeline-accomplish-panel
+  .about-content
    {
     transition: none !important;
     animation: none !important;
@@ -965,13 +965,6 @@ section#home {
       height: auto !important;
       visibility: visible !important;
   }
-    .timeline-accomplish-panel:not([hidden]) {
-        opacity: 1 !important;
-        transform: none !important;
-        visibility: visible !important;
-    }
-
-
   /* Ensure canvas is hidden if its visibility relies on animation/transition */
   #cluster-canvas { /* Was #particle-canvas */
       /* If it should be visible by default (no animation to show it), remove this.
@@ -1125,45 +1118,23 @@ section#home {
     font-weight: 700;
 }
 
-.timeline-skills {
-    color: hsl(var(--clr-muted));
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-.timeline-accomplish-toggle {
-    display: none;
-}
-
-.timeline-accomplish-panel {
-    display: block;
-    margin-block-start: 0.95rem;
+.timeline-description {
+    margin: 0.95rem auto 0;
     padding-block-start: 0.85rem;
+    padding-inline-start: 1rem;
     border-block-start: 1px solid hsl(var(--clr-heading) / 0.13);
+    color: hsl(var(--clr-text) / 0.86);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    list-style: disc;
     text-align: left;
 }
 
-.timeline-accomplish-panel ul {
-    max-width: none;
-    margin: 0;
-    padding-inline-start: 1.05rem;
+.timeline-description li + li {
+    margin-block-start: 0.5rem;
 }
 
-.timeline-accomplish-panel li {
-    margin-block-end: 0.4rem;
-    color: hsl(var(--clr-text) / 0.86);
-    font-size: 0.91rem;
-    line-height: 1.5;
-}
-
-.timeline-accomplish-panel li:last-child {
-    margin-block-end: 0;
-}
-
-.timeline-accomplish-panel li::marker {
+.timeline-description li::marker {
     color: hsl(var(--clr-accent));
 }
 
@@ -1455,28 +1426,24 @@ section#home {
     background: linear-gradient(135deg, hsl(var(--clr-surface) / 0.98), hsl(var(--clr-bg-end) / 0.98));
     color: hsl(var(--clr-text));
     box-shadow: 0 30px 100px hsl(var(--clr-bg-start) / 0.68), 0 0 40px hsl(var(--clr-accent) / 0.12);
-    opacity: 0;
-    transform: translate(-50%, -47%) scale(0.96);
+    transform: translate(-50%, -50%);
 }
 
 .project-dialog[open] {
-    animation: project-dialog-in 0.38s var(--ease-out-expo) forwards;
+    animation: project-dialog-in 0.16s ease-out;
 }
 
 @keyframes project-dialog-in {
     from {
-        opacity: 0;
-        transform: translate(-50%, -47%) scale(0.96);
+        opacity: 0.65;
     }
     to {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
     }
 }
 
 .project-dialog::backdrop {
-    background: hsl(var(--clr-bg-start) / 0.78);
-    backdrop-filter: blur(8px);
+    background: hsl(var(--clr-bg-start) / 0.86);
 }
 
 .project-dialog-layout {
@@ -1636,8 +1603,7 @@ section#home {
 }
 
 .project-image-dialog::backdrop {
-    background: hsl(var(--clr-bg-start) / 0.88);
-    backdrop-filter: blur(10px);
+    background: hsl(var(--clr-bg-start) / 0.92);
 }
 
 .project-image-dialog[open] {
@@ -1989,8 +1955,6 @@ section#home {
 @media (prefers-reduced-motion: reduce) {
     .project-dialog[open] {
         animation: none;
-        opacity: 1;
-        transform: translate(-50%, -50%);
     }
 
     .project-card-wrapper,
@@ -2143,10 +2107,7 @@ main {
     z-index: 1;
 }
 
-body.is-scrolling nav,
-body.is-scrolling .timeline-state-content,
-body.is-scrolling .timeline-accomplish-toggle,
-body.is-scrolling .timeline-accomplish-panel {
+body.is-scrolling nav {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
 }

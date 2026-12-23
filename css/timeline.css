@@ -133,45 +133,23 @@
     font-weight: 700;
 }
 
-.timeline-skills {
-    color: hsl(var(--clr-muted));
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-.timeline-accomplish-toggle {
-    display: none;
-}
-
-.timeline-accomplish-panel {
-    display: block;
-    margin-block-start: 0.95rem;
+.timeline-description {
+    margin: 0.95rem auto 0;
     padding-block-start: 0.85rem;
+    padding-inline-start: 1rem;
     border-block-start: 1px solid hsl(var(--clr-heading) / 0.13);
+    color: hsl(var(--clr-text) / 0.86);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    list-style: disc;
     text-align: left;
 }
 
-.timeline-accomplish-panel ul {
-    max-width: none;
-    margin: 0;
-    padding-inline-start: 1.05rem;
+.timeline-description li + li {
+    margin-block-start: 0.5rem;
 }
 
-.timeline-accomplish-panel li {
-    margin-block-end: 0.4rem;
-    color: hsl(var(--clr-text) / 0.86);
-    font-size: 0.91rem;
-    line-height: 1.5;
-}
-
-.timeline-accomplish-panel li:last-child {
-    margin-block-end: 0;
-}
-
-.timeline-accomplish-panel li::marker {
+.timeline-description li::marker {
     color: hsl(var(--clr-accent));
 }
 

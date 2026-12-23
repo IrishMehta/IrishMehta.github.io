@@ -54,8 +54,7 @@
     }
 
     .project-description,
-    .timeline-company,
-    .timeline-skills {
+    .timeline-company {
         overflow-wrap: anywhere;
     }
 
@@ -214,9 +213,7 @@
   .project-placeholder,
   .update-placeholder,
   .contact-links,
-  .about-content,
-  .timeline-accomplish-toggle,
-  .timeline-accomplish-panel
+  .about-content
    {
     transition: none !important;
     animation: none !important;
@@ -239,13 +236,6 @@
       height: auto !important;
       visibility: visible !important;
   }
-    .timeline-accomplish-panel:not([hidden]) {
-        opacity: 1 !important;
-        transform: none !important;
-        visibility: visible !important;
-    }
-
-
   /* Ensure canvas is hidden if its visibility relies on animation/transition */
   #cluster-canvas { /* Was #particle-canvas */
       /* If it should be visible by default (no animation to show it), remove this.

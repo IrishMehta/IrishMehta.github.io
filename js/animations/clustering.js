@@ -10,7 +10,6 @@ let POINT_COUNT = window.innerWidth < 768 ? 105 : 140;
 const MAX_POINTS = 220;
 const INITIAL_CLUSTER_COUNT = 6;
 const NORMAL_FPS = 36;
-const SCROLLING_FPS = 26;
 const CENTROID_INTERVAL = 100;
 const SPRITE_CACHE_LIMIT = 256;
 
@@ -37,12 +36,11 @@ let currentState = STATE.CLUSTERING;
 let stateStartTime = Date.now();
 let clusteringProgress = 0, clusterMoveProgress = 0, settlingProgress = 0, scatteringProgress = 0, clusterTransitionProgress = 0;
 let animationFrameId = null;
-let scrollColorFrameId = null;
 let lastRenderTime = 0;
 let lastCentroidCalculation = 0;
 let currentClusterCount = INITIAL_CLUSTER_COUNT;
 let isInitialized = false; // Module-specific flag
-let isScrolling = false;
+let pauseStart = null;
 let scrollColor = { ...SCROLL_COLOR_STOPS[0].color };
 const glowSpriteCache = new Map();
 
@@ -94,8 +92,22 @@ function getGlowSprite(r, g, b, type) {
     return glowSpriteCache.get(key);
 }
 
-export function setScrollingState(active) {
-    isScrolling = Boolean(active);
+export function setAnimationPaused(paused) {
+    if (!isInitialized) return;
+
+    if (paused) {
+        if (pauseStart !== null) return;
+        pauseStart = Date.now();
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+        return;
+    }
+
+    if (pauseStart === null) return;
+    stateStartTime += Date.now() - pauseStart;
+    pauseStart = null;
+    resizeCanvas();
+    animationFrameId = requestAnimationFrame(animate);
 }
 
 function interpolateScrollColor(progress) {
@@ -127,15 +139,6 @@ function updateScrollColor() {
     scrollColor = interpolateScrollColor(window.scrollY / scrollableHeight);
 }
 
-function scheduleScrollColorUpdate() {
-    if (scrollColorFrameId !== null) return;
-
-    scrollColorFrameId = window.requestAnimationFrame(() => {
-        updateScrollColor();
-        scrollColorFrameId = null;
-    });
-}
-
 function getScrollTintedColor(color, strength = 0.38) {
     return {
         r: Math.round(color.r + (scrollColor.r - color.r) * strength),
@@ -147,9 +150,10 @@ function getScrollTintedColor(color, strength = 0.38) {
 
 // --- Canvas Resize ---
 function resizeCanvas() {
-    if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    if (!canvas || pauseStart !== null) return;
+    if (canvas.width !== window.innerWidth) canvas.width = window.innerWidth;
+    if (canvas.height !== window.innerHeight) canvas.height = window.innerHeight;
+    updateScrollColor();
 }
 
 // --- Point Class ---
@@ -448,8 +452,7 @@ function animate(timestamp = performance.now()) {
     if (!canvas || !ctx) { console.warn("Clustering canvas/context lost."); if (animationFrameId) cancelAnimationFrame(animationFrameId); animationFrameId = null; return; }
 
     animationFrameId = requestAnimationFrame(animate);
-    const targetFps = isScrolling ? SCROLLING_FPS : NORMAL_FPS;
-    const frameInterval = 1000 / targetFps;
+    const frameInterval = 1000 / NORMAL_FPS;
     const elapsedSinceRender = timestamp - lastRenderTime;
     if (elapsedSinceRender < frameInterval) return;
 
@@ -486,10 +489,6 @@ export function init() {
     console.log("Initializing K-Means Clustering Animation...");
 
     if (animationFrameId) { cancelAnimationFrame(animationFrameId); animationFrameId = null; }
-    updateScrollColor();
-    window.addEventListener('scroll', scheduleScrollColorUpdate, { passive: true });
-    window.addEventListener('resize', scheduleScrollColorUpdate);
-
     const homeSection = document.getElementById('home');
     if (!homeSection) {
         console.error("#home section not found! Cannot attach clustering click listener.");
@@ -542,14 +541,9 @@ export function stop() {
         cancelAnimationFrame(animationFrameId);
         animationFrameId = null;
     }
-    // Remove listeners if needed
+    isInitialized = false;
+    pauseStart = null;
     window.removeEventListener('resize', resizeCanvas);
-    window.removeEventListener('resize', scheduleScrollColorUpdate);
-    window.removeEventListener('scroll', scheduleScrollColorUpdate);
-    if (scrollColorFrameId !== null) {
-        cancelAnimationFrame(scrollColorFrameId);
-        scrollColorFrameId = null;
-    }
     const homeSection = document.getElementById('home');
      if (homeSection && homeSection.dataset.clusteringListenerAttached) {
         homeSection.removeEventListener('click', handleCanvasClick);
