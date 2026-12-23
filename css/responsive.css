@@ -207,7 +207,7 @@
   nav a,
   .timeline-state, /* Changed from .timeline-event */
   .section-heading:not(#home-heading),
-  .section-paragraph:not(#home-paragraph),
+  .section-paragraph,
   .timeline-node,  /* Changed from .timeline-dot */
   /* .timeline-content, // This is a generic class, be careful */
   #cluster-canvas, /* Was #particle-canvas */
@@ -224,7 +224,7 @@
 
   /* Ensure elements animated by observer are immediately visible */
   .section-heading:not(#home-heading),
-  .section-paragraph:not(#home-paragraph),
+  .section-paragraph,
   .timeline-state, /* Changed from .timeline-event */
   .project-placeholder,
   .update-placeholder,

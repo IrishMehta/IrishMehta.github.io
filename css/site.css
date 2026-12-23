@@ -417,7 +417,7 @@ nav a:focus-visible {
 /* ===== Animation Base States & Transitions (for Observer) ===== */
 /* Exclude the home hero from section reveal animations. */
 .section-heading:not(#home-heading),
-.section-paragraph:not(#home-paragraph),
+.section-paragraph,
 .timeline-event, /* This is a class from your original CSS, used for scroll observer */
 .project-placeholder,
 .update-placeholder,
@@ -432,7 +432,7 @@ nav a:focus-visible {
     transition-delay: 0.1s;
 }
 
-.section-paragraph:not(#home-paragraph),
+.section-paragraph,
 .project-placeholder,
 .update-placeholder,
 .contact-links {
@@ -454,7 +454,7 @@ nav a:focus-visible {
 
 /* Make elements visible once 'is-visible' class is added */
 .section-heading.is-visible:not(#home-heading),
-.section-paragraph.is-visible:not(#home-paragraph),
+.section-paragraph.is-visible,
 .timeline-event.is-visible, /* Again, check usage of .timeline-event */
 .project-placeholder.is-visible,
 .update-placeholder.is-visible,
@@ -535,15 +535,6 @@ section#home {
     font-size: clamp(1.05rem, 0.96rem + 0.5vw, 1.3rem);
     font-weight: 600;
     line-height: 1.55;
-}
-
-.home-intro {
-    max-width: 57ch;
-    margin: 0.8rem 0 0;
-    color: hsl(var(--clr-text) / 0.76);
-    font-family: var(--font-family-ui);
-    font-size: clamp(0.94rem, 0.9rem + 0.22vw, 1.04rem);
-    line-height: 1.65;
 }
 
 .home-topics {
@@ -654,7 +645,6 @@ section#home {
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
         grid-template-areas:
             "identity portrait"
-            "intro portrait"
             "topics topics";
         align-items: start;
         gap: 1rem 1.5rem;
@@ -681,7 +671,6 @@ section#home {
         align-self: center;
     }
     .home-headshot { width: 100%; max-height: min(46svh, 420px); }
-    .home-intro { grid-area: intro; max-width: 72ch; margin-top: 1rem; }
     .home-topics {
         grid-area: topics;
         grid-template-columns: 1.25fr 0.85fr;
@@ -705,11 +694,10 @@ section#home {
     .home-identity { grid-row: 1; }
     .home-name { font-size: clamp(3.65rem, 15vw, 5.2rem); }
     .home-role-line { margin-top: 1rem; }
-    .home-intro { grid-row: 2; max-width: 46ch; }
     .home-portrait {
         position: relative;
         z-index: 0;
-        grid-row: 3;
+        grid-row: 2;
         right: auto;
         bottom: auto;
         width: min(82%, 360px);
@@ -720,7 +708,7 @@ section#home {
         pointer-events: none;
     }
 
-    .home-topics { grid-row: 4; }
+    .home-topics { grid-row: 3; }
     .home-headshot { max-height: 58svh; width: 100%; }
     #cluster-canvas { opacity: 0.12; }
     #cluster-canvas[data-cluster-section="home"] { opacity: 0.24; }
@@ -945,7 +933,7 @@ section#home {
   nav a,
   .timeline-state, /* Changed from .timeline-event */
   .section-heading:not(#home-heading),
-  .section-paragraph:not(#home-paragraph),
+  .section-paragraph,
   .timeline-node,  /* Changed from .timeline-dot */
   /* .timeline-content, // This is a generic class, be careful */
   #cluster-canvas, /* Was #particle-canvas */
@@ -962,7 +950,7 @@ section#home {
 
   /* Ensure elements animated by observer are immediately visible */
   .section-heading:not(#home-heading),
-  .section-paragraph:not(#home-paragraph),
+  .section-paragraph,
   .timeline-state, /* Changed from .timeline-event */
   .project-placeholder,
   .update-placeholder,
@@ -1004,45 +992,65 @@ section#home {
 
 /* css/timeline.css */
 
-/* ===== Experience Timeline ===== */
-
 .timeline-container-mdp {
-    --timeline-rail-position: calc(-1 * min(1.5rem, var(--section-gutter) / 2));
-    --timeline-content-inset: clamp(1rem, 2.5vw, 1.55rem);
-    position: relative;
-    text-align: left;
+    --timeline-gap: clamp(3rem, 7vw, 5.5rem);
+    --timeline-inset: clamp(1rem, 2.6vw, 1.65rem);
+    --timeline-line: hsl(var(--clr-accent) / 0.32);
 }
 
-/* The rail stays quiet so the cards remain the main focus. */
-.timeline-container-mdp::after {
-    content: "";
+.timeline-lanes,
+.timeline-state {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--timeline-gap);
+}
+
+.timeline-lanes {
+    margin-block-end: 1.15rem;
+    color: hsl(var(--clr-accent));
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.timeline-entries {
+    --timeline-rail-x: 50%;
+    --timeline-marker-y: 1.9rem;
+    --timeline-branch-width: calc(var(--timeline-gap) / 2);
+    position: relative;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline-entries::before,
+.timeline-state::before {
     position: absolute;
-    top: 1.35rem;
-    bottom: 1.35rem;
-    left: var(--timeline-rail-position);
+    left: var(--timeline-rail-x);
+    top: var(--timeline-marker-y);
+    background: var(--timeline-line);
+    content: "";
+}
+
+.timeline-entries::before {
+    bottom: 0;
     width: 1px;
+    background: linear-gradient(var(--timeline-line) 92%, transparent);
     transform: translateX(-50%);
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        hsl(var(--clr-accent) / 0.72) 8%,
-        hsl(var(--clr-accent) / 0.72) 92%,
-        transparent
-    );
-    box-shadow: 0 0 14px hsl(var(--clr-accent) / 0.22);
 }
 
 .timeline-state {
     position: relative;
-    z-index: 1;
-    margin: 0 0 1.6rem;
+    margin-block-end: clamp(1rem, 2vw, 1.65rem);
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
 }
 
 .timeline-state:last-child {
-    margin-bottom: 0;
+    margin-block-end: 0;
 }
 
 .timeline-state.is-visible {
@@ -1050,171 +1058,135 @@ section#home {
     transform: translateY(0);
 }
 
-.timeline-node {
-    position: absolute;
-    top: 1.35rem;
-    left: var(--timeline-rail-position);
-    width: 13px;
-    height: 13px;
-    border: 3px solid hsl(var(--clr-bg-start));
-    border-radius: 50%;
-    background: hsl(var(--clr-accent));
-    box-shadow: 0 0 0 1px hsl(var(--clr-accent) / 0.72), 0 0 16px hsl(var(--clr-accent) / 0.45);
-    transform: translateX(-50%);
-    z-index: 2;
+.timeline-state::before {
+    width: var(--timeline-branch-width);
+    height: 1px;
 }
 
-.timeline-state-content {
+.timeline-node {
+    position: absolute;
+    top: var(--timeline-marker-y);
+    left: var(--timeline-rail-x);
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    border: 2px solid hsl(var(--clr-bg-start));
+    border-radius: 50%;
+    background: hsl(var(--clr-accent));
+    box-shadow: 0 0 0 1px hsl(var(--clr-accent) / 0.58);
+    transform: translate(-50%, -50%);
+}
+
+.timeline-card {
     min-width: 0;
-    padding: 1.35rem var(--timeline-content-inset) 1.25rem;
-    border: 1px solid hsl(var(--clr-heading) / 0.16);
-    border-left: 3px solid hsl(var(--clr-accent) / 0.72);
-    border-radius: 14px;
-    background: hsl(var(--clr-surface-purple));
-    box-shadow: 0 10px 26px hsl(var(--clr-heading) / 0.09), inset 0 1px 0 #fff;
-    text-align: left;
+    padding: 1.25rem var(--timeline-inset) 1.15rem;
+    border: 1px solid hsl(var(--clr-heading) / 0.15);
+    border-radius: 16px;
+    background: hsl(var(--clr-bg-start));
+    box-shadow: 0 10px 28px hsl(var(--clr-heading) / 0.07);
+    text-align: center;
+}
+
+.timeline-state[data-track="education"] .timeline-card {
+    background: color-mix(in srgb, hsl(var(--clr-surface-purple)) 28%, hsl(var(--clr-bg-start)));
+}
+
+@media (min-width: 841px) {
+    .timeline-state[data-track="career"]::before {
+        left: calc(var(--timeline-rail-x) - var(--timeline-branch-width));
+    }
+
+    .timeline-state[data-track="education"] .timeline-card {
+        grid-column: 2;
+    }
 }
 
 .timeline-date {
     display: block;
-    padding-top: 0;
-    margin-bottom: 0.8rem;
+    margin-block-end: 0.55rem;
     color: hsl(var(--clr-accent));
-    font-size: 0.83rem;
+    font-size: 0.76rem;
     font-weight: 800;
     letter-spacing: 0.09em;
-    line-height: 1.55;
-    text-align: left;
     text-transform: uppercase;
+}
+
+.timeline-title {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.55rem, 1.25rem + 0.9vw, 2.1rem);
+    text-wrap: balance;
 }
 
 .timeline-company {
     display: block;
-    margin-bottom: 1.1rem;
+    margin-block-end: 0.6rem;
     color: hsl(var(--clr-heading));
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
-}
-
-.timeline-title {
-    margin: 0 0 0.25rem;
-    color: hsl(var(--clr-text));
-    font-family: var(--font-family-display);
-    font-size: clamp(2rem, 1.7rem + 0.8vw, 2.8rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1;
 }
 
 .timeline-skills {
-    margin: 0;
     color: hsl(var(--clr-muted));
-    font-size: 0.79rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    line-height: 1.8;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
     text-transform: uppercase;
 }
 
-/* Accomplishments are now part of the reading flow instead of hidden popovers. */
 .timeline-accomplish-toggle {
-    display: none !important;
-}
-
-.timeline-accomplish-panel,
-.timeline-accomplish-panel[hidden],
-.timeline-state:nth-child(odd) .timeline-accomplish-panel,
-.timeline-state:nth-child(even) .timeline-accomplish-panel {
-    position: static !important;
-    display: block !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0;
-    padding-block: 0.4rem 0.2rem;
-    padding-inline: calc(var(--timeline-content-inset) + 3px) calc(var(--timeline-content-inset) + 1px);
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-    text-align: left;
-}
-
-.timeline-accomplish-panel::before {
     display: none;
+}
+
+.timeline-accomplish-panel {
+    display: block;
+    margin-block-start: 0.95rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid hsl(var(--clr-heading) / 0.13);
+    text-align: left;
 }
 
 .timeline-accomplish-panel ul {
     max-width: none;
     margin: 0;
-    padding: 0;
-    list-style: none;
+    padding-inline-start: 1.05rem;
 }
 
 .timeline-accomplish-panel li {
-    position: relative;
-    margin: 0;
-    padding-block: 0.34rem;
-    color: hsl(var(--clr-text) / 0.82);
-    font-size: 0.94rem;
-    line-height: 1.55;
+    margin-block-end: 0.4rem;
+    color: hsl(var(--clr-text) / 0.86);
+    font-size: 0.91rem;
+    line-height: 1.5;
 }
 
-.timeline-accomplish-panel li::before {
-    position: absolute;
-    top: 0.95rem;
-    left: -0.75rem;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: hsl(var(--clr-accent));
-    box-shadow: 0 0 8px hsl(var(--clr-accent) / 0.55);
-    content: "";
+.timeline-accomplish-panel li:last-child {
+    margin-block-end: 0;
 }
 
-@media (max-width: 768px) {
-    .timeline-container-mdp::after {
-        top: 1rem;
-        bottom: 1rem;
+.timeline-accomplish-panel li::marker {
+    color: hsl(var(--clr-accent));
+}
+
+@media (max-width: 840px) {
+    .timeline-lanes {
+        display: none;
+    }
+
+    .timeline-entries {
+        --timeline-branch-width: min(0.9rem, var(--section-gutter) / 2);
+        --timeline-rail-x: calc(-1 * var(--timeline-branch-width));
     }
 
     .timeline-state {
-        margin-bottom: 2rem;
-    }
-
-    .timeline-node {
-        top: 1.05rem;
-    }
-
-    .timeline-date {
         display: block;
-        padding: 0 0 0.65rem;
-        text-align: left;
-    }
-
-    .timeline-state-content {
-        padding-block: 1.25rem 1.1rem;
-    }
-
-    .timeline-title {
-        font-size: clamp(1.85rem, 7vw, 2.35rem);
-    }
-
-    .timeline-accomplish-panel li {
-        font-size: 0.9rem;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (scripting: none), (prefers-reduced-motion: reduce) {
     .timeline-state {
-        transition: none !important;
-    }
-
-    .timeline-node {
-        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }
 

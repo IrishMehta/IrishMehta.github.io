@@ -3,7 +3,7 @@
 /* ===== Animation Base States & Transitions (for Observer) ===== */
 /* Exclude the home hero from section reveal animations. */
 .section-heading:not(#home-heading),
-.section-paragraph:not(#home-paragraph),
+.section-paragraph,
 .timeline-event, /* This is a class from your original CSS, used for scroll observer */
 .project-placeholder,
 .update-placeholder,
@@ -18,7 +18,7 @@
     transition-delay: 0.1s;
 }
 
-.section-paragraph:not(#home-paragraph),
+.section-paragraph,
 .project-placeholder,
 .update-placeholder,
 .contact-links {
@@ -40,7 +40,7 @@
 
 /* Make elements visible once 'is-visible' class is added */
 .section-heading.is-visible:not(#home-heading),
-.section-paragraph.is-visible:not(#home-paragraph),
+.section-paragraph.is-visible,
 .timeline-event.is-visible, /* Again, check usage of .timeline-event */
 .project-placeholder.is-visible,
 .update-placeholder.is-visible,

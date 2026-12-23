@@ -1,7 +1,7 @@
 // js/scrollObserver.js
 
 // --- Elements and Options ---
-const animatedElementsSelector = '.timeline-state, .project-card, .section-heading:not(#home-heading), .section-paragraph:not(#home-paragraph), .project-placeholder, .update-placeholder, .contact-links';
+const animatedElementsSelector = '.timeline-state, .project-card, .section-heading:not(#home-heading), .section-paragraph, .project-placeholder, .update-placeholder, .contact-links';
 const observerOptions = {
     root: null, // Use the viewport as the root
     rootMargin: '0px',

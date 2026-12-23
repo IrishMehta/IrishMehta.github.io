@@ -493,9 +493,8 @@
                 <div class="home-copy">
                     <div class="home-identity">
                         <h1 id="home-heading" class="home-name"><span>Hi, I&rsquo;m</span><span>Irish Mehta</span></h1>
-                        <p class="home-role-line">Passionate for Engineering, Photography, Beatboxing and Designing</p>
+                        <p class="home-role-line">My passion lies in engineering, photography, beatboxing, and design.</p>
                     </div>
-                        <p id="home-paragraph" class="home-intro">Professionally, I&rsquo;ve worked on data science, ML/AI systems, research experiments, agentic solutions, computer vision, and multimodal AI</p>
                     <div class="about-topics home-topics">
                         <div class="about-topic">
                             <h2>What interests me</h2>
@@ -943,91 +942,117 @@
                 <h2 class="section-heading">Background</h2>
             </header>
             <div class="section-content timeline-container-mdp">
-
-                <!-- ===== 2025 – Present | Master's ===== -->
-                <div class="timeline-state">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-state-content">
-                        <span class="timeline-date"> Aug 2024&nbsp;–&nbsp;May 2026</span>
-                        <h3 class="timeline-title">M.S. Computer Science</h3>
-                        <span class="timeline-company">Arizona State University</span>
-                        <div class="timeline-skills">Computer Vision &bull; NLP &bull; Generative AI &bull; Robotics</div>
-
-                    </div>
-                    <button class="timeline-accomplish-toggle" aria-expanded="false" aria-controls="accomplish-1" tabindex="0">
-                        What I've done
-                    </button>
-                    <div class="timeline-accomplish-panel" id="accomplish-1">
-                        <ul>
-                            <li>Graduated with a 4.0 GPA, top-5% marks in all nine courses, and an Engineering Graduate Scholarship.</li>
-                            <li><strong>Mars-Bench &mdash; NeurIPS 2025:</strong> Built benchmark datasets for Martian feature recognition, supported by 20K+ computer-vision experiments on ASU HPC infrastructure.</li>
-                            <li><strong>MOMO &mdash; CVPR 2026:</strong> Developed a multisensor Mars remote-sensing foundation model with the Kerner Lab and NASA.</li>
-                            <li>Built analytical models and dashboards at Decision Theater and researched efficient uncertainty estimation at the ACME Lab.</li>
-                        </ul>
-                    </div>
+                <div class="timeline-lanes">
+                    <span>Career</span>
+                    <span>Education</span>
                 </div>
+                <ol class="timeline-entries" role="list">
+                    <li class="timeline-state" data-track="career">
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <article class="timeline-card">
+                            <div class="timeline-state-content">
+                                <span class="timeline-date">Sep 2026&nbsp;&ndash;&nbsp;Present</span>
+                                <h3 class="timeline-title">Decision Theater</h3>
+                                <span class="timeline-company">Arizona State University</span>
+                                <div class="timeline-skills">Topic modeling</div>
+                            </div>
+                            <div class="timeline-accomplish-panel">
+                                <ul>
+                                    <li>Developed a config-driven topic modeling pipeline for 300K policy documents using BERTopic, LLM labels, and FAISS, cutting the time to add the pipeline to new dashboards by 50%.</li>
+                                    <li>Tested Llama 3.1 8B and 8-bit 70B labeling on SLURM for topic format, depth, coherence, and document coverage, finding equal end-to-end latency including model loading.</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
 
-                <!-- ===== 2023 – 2024 | O9 Solutions ===== -->
-                <div class="timeline-state">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-state-content">
-                        <span class="timeline-date">Oct 2023&nbsp;– Jun 2024</span>
-                        <h3 class="timeline-title">Machine Learning Engineer</h3>
-                        <span class="timeline-company">O9 Solutions</span>
-                        <div class="timeline-skills">Python • Spark • Supply-Chain&nbsp;ML • Client Interaction</div>
-                    </div>
-                    <button class="timeline-accomplish-toggle" aria-expanded="false" aria-controls="accomplish-2" tabindex="0">
-                        What I've done
-                    </button>
-                    <div class="timeline-accomplish-panel" id="accomplish-2">
-                        <ul>
-                            <li>Productionised hybrid clustering to optimise inventory for 10 Fortune 500 clients, cutting E2E runtime by 20%.</li>
-                            <li>Delivered ARIMA-based line-speed forecasts for AB InBev, raising accuracy by 10% & plant throughput 5%.</li>
-                        </ul>
-                    </div>
-                </div>
+                    <li class="timeline-state" data-track="education">
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <article class="timeline-card">
+                            <div class="timeline-state-content">
+                                <span class="timeline-date"> Aug 2024&nbsp;–&nbsp;May 2026</span>
+                                <h3 class="timeline-title">M.S. Computer Science</h3>
+                                <span class="timeline-company">Arizona State University</span>
+                                <div class="timeline-skills">Computer Vision &bull; NLP &bull; Generative AI &bull; Robotics</div>
 
-                <!-- ===== 2021 – 2023 | Head Digital Works ===== -->
-                <div class="timeline-state">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-state-content">
-                        <span class="timeline-date">Jun 2021&nbsp;&ndash;&nbsp;Oct 2023</span>
-                        <h3 class="timeline-title">Machine Learning Engineer</h3>
-                        <span class="timeline-company">Head Digital Works &middot; promoted from Associate Data Scientist</span>
-                        <div class="timeline-skills">Real-time ML &bull; MLOps &bull; AWS &bull; XGBoost</div>
-                    </div>
-                    <button class="timeline-accomplish-toggle" aria-expanded="false" aria-controls="accomplish-3" tabindex="0">
-                        What I've done
-                    </button>
-                    <div class="timeline-accomplish-panel" id="accomplish-3">
-                        <ul>
-                            <li>Promoted to MLE in 15 months and named Innovator of the Year after improving engagement 30% and reducing fraud 8%.</li>
-                            <li>Built an event-driven AWS model-deployment service that enabled ML marketing campaigns, increasing daily active users 10% and revenue 0.25%.</li>
-                            <li>Shipped real-time retention and 5.8M-user lifetime-value systems, increasing daily transactions 5% and customer retention 15%.</li>
-                        </ul>
-                    </div>
-                </div>
+                            </div>
+                            <button class="timeline-accomplish-toggle" aria-expanded="false" aria-controls="accomplish-1" tabindex="0">
+                                What I've done
+                            </button>
+                            <div class="timeline-accomplish-panel" id="accomplish-1">
+                                <ul>
+                                    <li>Graduated with a 4.0 GPA, top-5% marks in all nine courses, and an Engineering Graduate Scholarship.</li>
+                                    <li><strong>Mars-Bench &mdash; NeurIPS 2025:</strong> Built benchmark datasets for Martian feature recognition, supported by 20K+ computer-vision experiments on ASU HPC infrastructure.</li>
+                                    <li><strong>MOMO &mdash; CVPR 2026:</strong> Developed a multisensor Mars remote-sensing foundation model with the Kerner Lab and NASA.</li>
+                                    <li>Built analytical models and dashboards at Decision Theater and researched efficient uncertainty estimation at the ACME Lab.</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
 
-                <!-- ===== 2017 – 2021 | B.E. ===== -->
-                <div class="timeline-state">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-state-content">
-                        <span class="timeline-date">2017 – 2021</span>
-                        <h3 class="timeline-title">B.E. Electronics & Communication</h3>
-                        <span class="timeline-company">BITS Pilani</span>
-                        <div class="timeline-skills">
-                            Electronics • Signal &amp; Image Processing<br>
-                        </div>
-                    </div>
-                    <div class="timeline-accomplish-panel">
-                        <ul>
-                            <li>Mentored 8 junior undergraduates across academic, co-curricular, and extracurricular pursuits, supporting their transition from school to college.</li>
-                            <li>Led a 40-member photography team, managing event coverage, inventory, and post-processing during the 2018-2019 academic year.</li>
-                            <li>Co-founded and led a 20-member acapella crew that won competitions across India and performed at campus events.</li>
-                        </ul>
-                    </div>
-                </div>
+                    <li class="timeline-state" data-track="career">
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <article class="timeline-card">
+                            <div class="timeline-state-content">
+                                <span class="timeline-date">Oct 2023&nbsp;– Jun 2024</span>
+                                <h3 class="timeline-title">Machine Learning Engineer</h3>
+                                <span class="timeline-company">O9 Solutions</span>
+                                <div class="timeline-skills">Python • Spark • Supply-Chain&nbsp;ML • Client Interaction</div>
+                            </div>
+                            <button class="timeline-accomplish-toggle" aria-expanded="false" aria-controls="accomplish-2" tabindex="0">
+                                What I've done
+                            </button>
+                            <div class="timeline-accomplish-panel" id="accomplish-2">
+                                <ul>
+                                    <li>Productionised hybrid clustering to optimise inventory for 10 Fortune 500 clients, cutting E2E runtime by 20%.</li>
+                                    <li>Delivered ARIMA-based line-speed forecasts for AB InBev, raising accuracy by 10% & plant throughput 5%.</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
 
+                    <li class="timeline-state" data-track="career">
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <article class="timeline-card">
+                            <div class="timeline-state-content">
+                                <span class="timeline-date">Jun 2021&nbsp;&ndash;&nbsp;Oct 2023</span>
+                                <h3 class="timeline-title">Machine Learning Engineer</h3>
+                                <span class="timeline-company">Head Digital Works &middot; promoted from Associate Data Scientist</span>
+                                <div class="timeline-skills">Real-time ML &bull; MLOps &bull; AWS &bull; XGBoost</div>
+                            </div>
+                            <button class="timeline-accomplish-toggle" aria-expanded="false" aria-controls="accomplish-3" tabindex="0">
+                                What I've done
+                            </button>
+                            <div class="timeline-accomplish-panel" id="accomplish-3">
+                                <ul>
+                                    <li>Promoted to MLE in 15 months and named Innovator of the Year after improving engagement 30% and reducing fraud 8%.</li>
+                                    <li>Built an event-driven AWS model-deployment service that enabled ML marketing campaigns, increasing daily active users 10% and revenue 0.25%.</li>
+                                    <li>Shipped real-time retention and 5.8M-user lifetime-value systems, increasing daily transactions 5% and customer retention 15%.</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="timeline-state" data-track="education">
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <article class="timeline-card">
+                            <div class="timeline-state-content">
+                                <span class="timeline-date">Aug 2017&nbsp;&ndash;&nbsp;May 2021</span>
+                                <h3 class="timeline-title">B.E. Electronics & Communication</h3>
+                                <span class="timeline-company">BITS Pilani</span>
+                                <div class="timeline-skills">
+                                    Electronics • Signal &amp; Image Processing<br>
+                                </div>
+                            </div>
+                            <div class="timeline-accomplish-panel">
+                                <ul>
+                                    <li>Mentored 8 junior undergraduates across academic, co-curricular, and extracurricular pursuits, supporting their transition from school to college.</li>
+                                    <li>Led a 40-member photography team, managing event coverage, inventory, and post-processing during the 2018-2019 academic year.</li>
+                                    <li>Co-founded and led a 20-member acapella crew that won competitions across India and performed at campus events.</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
+                </ol>
             </div>
 
         </section>
@@ -1081,6 +1106,7 @@
             </header>
 
             <ol class="section-content updates-list" role="list">
+                <li><time datetime="2026-08">Aug 2026</time><p>Posted about the Multi-ATS Job Intelligence Platform, my most engineering-heavy project to date.</p></li>
                 <li><time datetime="2026-05">May 2026</time><p>Completed my M.S. in Computer Science at ASU with a 4.0 GPA and top-5% marks in all nine courses.</p></li>
                 <li><time datetime="2026-04">Apr 2026</time><p>AutoFrame received a best course project award for a software-assisted hardware system for automated photography.</p></li>
                 <li><time datetime="2026-02">Feb 2026</time><p>MOMO, a multisensor foundation model for Mars remote sensing, was accepted at CVPR 2026.</p></li>
